@@ -1,0 +1,1689 @@
+/* ================= BIẾN MÀU SẮC (THEME VARIABLES) ================= */
+:root {
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Màu thẻ ghi chú - Light Mode */
+  --card-bg: #ffffff;
+  --note-blue: #f0f9ff;
+  --note-green: #f0fdf4;
+  --note-yellow: #fefce8;
+  --note-purple: #faf5ff;
+  --note-pink: #fff1f2;
+}
+
+[data-theme="dark"] {
+  --bg-app: #0b0f19;
+  --bg-surface: #111827;
+  --bg-sidebar: #0f172a;
+  --bg-hover: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: #1e293b;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-light: rgba(99, 102, 241, 0.15);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.6);
+
+  /* Màu thẻ ghi chú - Dark Mode (Tông trầm dịu mắt) */
+  --card-bg: #161f32;
+  --note-blue: #13253a;
+  --note-green: #122b22;
+  --note-yellow: #2b2612;
+  --note-purple: #241736;
+  --note-pink: #301620;
+}
+
+/* ================= RESET & BASE ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  height: 64px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 30;
+  flex-shrink: 0;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: #fff;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar-center {
+  flex: 1;
+  max-width: 520px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  height: 40px;
+  padding: 0 38px 0 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-app);
+  font-size: 0.92rem;
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: var(--bg-surface);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.clear-search-btn:hover {
+  color: var(--text-primary);
+}
+/* 
+    Thêm Css cho phần đăng ký/ Đăng nhập
+*/
+/* ================= AUTH TABS & AI TOOLBAR ================= */
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-tab {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.auth-tab.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.ai-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.08),
+    rgba(168, 85, 247, 0.08)
+  );
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.ai-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ai-chip {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.ai-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.ai-result-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-app);
+  border: 1px dashed var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-result-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+/* ==================== */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+.btn-secondary:hover {
+  opacity: 0.85;
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+.btn-danger:hover {
+  background-color: var(--danger-hover);
+}
+
+.btn-danger-outline {
+  background-color: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-danger-outline:hover {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.icon-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.icon-btn-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.icon-btn-sm:hover {
+  background-color: var(--bg-hover);
+  color: var(--primary);
+}
+
+.mobile-only {
+  display: none;
+}
+.w-full {
+  width: 100%;
+}
+
+/* ================= APP CONTAINER & SIDEBAR ================= */
+.app-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 12px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  z-index: 25;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nav-item i {
+  font-size: 18px;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav-item .badge {
+  margin-left: auto;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.nav-item.active .badge {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 12px 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.category-item-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.category-item-wrapper .nav-item {
+  padding-right: 54px;
+}
+
+.cat-actions {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.category-item-wrapper:hover .cat-actions {
+  opacity: 1;
+}
+
+.category-item-wrapper:hover .badge {
+  opacity: 0;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 12px 0;
+}
+
+.sidebar-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.storage-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0 8px;
+}
+
+.storage-info i {
+  color: var(--success);
+  font-size: 16px;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+}
+
+.content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title-group h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.note-count-pill {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background-color: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sort-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 0 12px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.sort-wrapper select {
+  border: none;
+  background: transparent;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ================= NOTES GRID & LIST VIEW ================= */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= NOTE CARD ================= */
+.note-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+/* 1. Thiết lập màu thẻ theo theme tổng (nhưng cho phép đổi màu riêng ghi đè lên) */
+.note-card {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.note-card .note-title,
+.note-card .note-preview,
+.note-card .checklist-item-row span,
+.note-card .note-date {
+  color: var(--text-main);
+}
+
+/* 2. Định nghĩa màu sắc riêng cho từng thẻ (Google Keep Card Colors) bất kể đang ở theme Sáng hay Tối */
+.note-card[data-color="default"] {
+  background-color: var(--bg-surface) !important;
+}
+
+.note-card[data-color="blue"] {
+  background-color: #dbeafe !important;
+  color: #1e3a8a !important;
+}
+.note-card[data-color="blue"] .note-title,
+.note-card[data-color="blue"] .note-preview,
+.note-card[data-color="blue"] .note-date {
+  color: #1e3a8a !important;
+}
+
+.note-card[data-color="green"] {
+  background-color: #dcfce7 !important;
+  color: #14532d !important;
+}
+.note-card[data-color="green"] .note-title,
+.note-card[data-color="green"] .note-preview,
+.note-card[data-color="green"] .note-date {
+  color: #14532d !important;
+}
+
+.note-card[data-color="yellow"] {
+  background-color: #fef9c3 !important;
+  color: #713f12 !important;
+}
+.note-card[data-color="yellow"] .note-title,
+.note-card[data-color="yellow"] .note-preview,
+.note-card[data-color="yellow"] .note-date {
+  color: #713f12 !important;
+}
+
+.note-card[data-color="purple"] {
+  background-color: #f3e8ff !important;
+  color: #581c87 !important;
+}
+.note-card[data-color="purple"] .note-title,
+.note-card[data-color="purple"] .note-preview,
+.note-card[data-color="purple"] .note-date {
+  color: #581c87 !important;
+}
+
+.note-card[data-color="pink"] {
+  background-color: #fce7f3 !important;
+  color: #831843 !important;
+}
+.note-card[data-color="pink"] .note-title,
+.note-card[data-color="pink"] .note-preview,
+.note-card[data-color="pink"] .note-date {
+  color: #831843 !important;
+}
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+/* Note Color Variants */
+.note-card[data-color="blue"] {
+  background-color: var(--note-blue);
+}
+.note-card[data-color="green"] {
+  background-color: var(--note-green);
+}
+.note-card[data-color="yellow"] {
+  background-color: var(--note-yellow);
+}
+.note-card[data-color="purple"] {
+  background-color: var(--note-purple);
+}
+.note-card[data-color="pink"] {
+  background-color: var(--note-pink);
+}
+
+.note-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.note-category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background-color: rgba(100, 116, 139, 0.12);
+  color: var(--text-secondary);
+}
+
+.fav-btn {
+  background: none;
+  border: none;
+  font-size: 19px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.fav-btn:hover {
+  transform: scale(1.15);
+  color: var(--warning);
+}
+.fav-btn.active {
+  color: var(--warning);
+}
+
+.note-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-preview {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  white-space: pre-line;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.note-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.85;
+}
+
+.card-action-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.card-action-btn:hover {
+  background-color: rgba(148, 163, 184, 0.2);
+  color: var(--text-primary);
+}
+
+.card-action-btn.delete:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+}
+
+.card-action-btn.restore:hover {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+/* List View Adjustments */
+.notes-list .note-card {
+  flex-direction: row;
+  align-items: center;
+  padding: 14px 20px;
+}
+.notes-list .note-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.notes-list .note-preview {
+  -webkit-line-clamp: 1;
+}
+.notes-list .note-card-footer {
+  border-top: none;
+  padding-top: 0;
+  gap: 16px;
+}
+
+/* ================= EMPTY STATE ================= */
+.empty-state {
+  text-align: center;
+  padding: 64px 20px;
+  max-width: 420px;
+  margin: 20px auto;
+}
+
+.empty-illustration {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-size: 34px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+
+.empty-state h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+/* ================= MODALS & EDITOR ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+  animation: fadeIn 0.18s ease;
+}
+
+.modal-dialog {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-sm {
+  max-width: 420px;
+}
+
+.editor-dialog {
+  max-width: 740px;
+  height: 82vh;
+  max-height: 680px;
+  transition: background-color 0.25s ease;
+}
+
+.editor-dialog[data-color="blue"] {
+  background-color: var(--note-blue);
+}
+.editor-dialog[data-color="green"] {
+  background-color: var(--note-green);
+}
+.editor-dialog[data-color="yellow"] {
+  background-color: var(--note-yellow);
+}
+.editor-dialog[data-color="purple"] {
+  background-color: var(--note-purple);
+}
+.editor-dialog[data-color="pink"] {
+  background-color: var(--note-pink);
+}
+
+.modal-header,
+.editor-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editor-meta-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.category-select {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.save-status.saved {
+  color: var(--success);
+}
+
+.editor-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor-body {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.editor-title {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 1.45rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.editor-content {
+  width: 100%;
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  line-height: 1.65;
+  resize: none;
+  outline: none;
+}
+
+.editor-footer {
+  padding: 14px 22px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color-dot:hover {
+  transform: scale(1.15);
+}
+.color-dot.active {
+  border-color: var(--primary) !important;
+  transform: scale(1.15);
+}
+
+.editor-footer-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.editor-date-info {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.modal-body {
+  padding: 20px 22px;
+}
+.modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-app);
+  outline: none;
+}
+.form-input:focus {
+  border-color: var(--primary);
+}
+
+.text-danger {
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.text-muted {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 16px 0;
+}
+
+.shortcut-list h4,
+.data-actions h4 {
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.shortcut-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+kbd {
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* ================= TOAST NOTIFICATIONS ================= */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.toast {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: slideInRight 0.25s ease;
+}
+
+.toast.success {
+  border-left-color: var(--success);
+}
+.toast.error {
+  border-left-color: var(--danger);
+}
+.toast.warning {
+  border-left-color: var(--warning);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 900px) {
+  .mobile-only {
+    display: grid;
+  }
+  .sidebar {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay.active {
+    position: fixed;
+    inset: 64px 0 0 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 20;
+  }
+  .main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .logo-text {
+    display: none;
+  }
+  .btn span {
+    display: none;
+  }
+  .btn-primary {
+    padding: 0 12px;
+  }
+  .notes-list .note-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .notes-list .note-card-footer {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* THêm mới tính năng*/
+/* ================= GOOGLE KEEP FEATURES CSS ================= */
+
+/* 1. Thanh tạo ghi chú nhanh (Quick Note Bar) */
+.quick-note-wrapper {
+  max-width: 600px;
+  margin: 0 auto 24px auto;
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.quick-note-collapsed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: text;
+  color: var(--text-muted, #64748b);
+  font-weight: 500;
+}
+
+.quick-note-expanded {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quick-note-expanded input,
+.quick-note-expanded textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main, #1e293b);
+  font-family: inherit;
+  resize: none;
+}
+
+.quick-note-expanded input {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.quick-note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* 2. Khu vực Đã ghim & Khác */
+.notes-section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted, #64748b);
+  margin: 16px 0 10px 4px;
+}
+
+/* 3. Kéo thả (Drag & Drop) */
+.note-card {
+  cursor: grab;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+  position: relative;
+}
+
+.note-card:active {
+  cursor: grabbing;
+}
+
+.note-card.dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+  border: 2px dashed var(--primary, #6366f1);
+}
+
+.note-card.drag-over {
+  border-top: 3px solid var(--primary, #6366f1);
+  transform: translateY(4px);
+}
+
+/* Hiệu ứng khi kéo ghi chú đè lên Nhãn ở Sidebar */
+.category-item-wrapper.drop-target {
+  background: rgba(99, 102, 241, 0.14);
+  border-radius: 8px;
+  outline: 2px dashed var(--primary, #6366f1);
+}
+
+/* Nhãn có thể kéo thả vào thẻ ghi chú */
+.draggable-label-pill {
+  cursor: grab;
+}
+
+/* 4. Huy hiệu đa nhãn trên thẻ */
+.note-labels-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.label-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-main, #334155);
+}
+
+.label-chip button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0 2px;
+  opacity: 0.6;
+}
+
+.label-chip button:hover {
+  opacity: 1;
+  color: var(--danger, #ef4444);
+}
+
+/* 5. Checklist (Hộp kiểm) trên thẻ ghi chú */
+.checklist-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.checklist-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.checklist-item-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary, #6366f1);
+  cursor: pointer;
+}
+
+.checklist-item-row.checked span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+/* 6. Menu dấu 3 chấm (More Menu giống Google Keep) */
+.keep-more-menu {
+  position: absolute;
+  right: 8px;
+  bottom: 42px;
+  width: 200px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+  padding: 6px 0;
+  z-index: 100;
+}
+
+.keep-more-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  font-size: 0.86rem;
+  color: var(--text-main, #1e293b);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.keep-more-menu button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Popover chọn nhiều nhãn */
+.label-picker-popover {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.label-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* ================= MULTI-THEME & BACKGROUND PATTERNS ================= */
+
+/* 1. Theme Tối (Dark) */
+:root[data-theme="dark"] {
+  --bg-app: #121212;
+  --bg-surface: #1e1e1e;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #2e2e2e;
+  --primary: #818cf8;
+}
+
+/* 2. Theme Xanh Đêm (Midnight) */
+:root[data-theme="midnight"] {
+  --bg-app: #0f172a;
+  --bg-surface: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --primary: #38bdf8;
+}
+
+/* 3. Theme Giấy Ấm (Sepia - Dịu mắt đọc ghi chú) */
+:root[data-theme="sepia"] {
+  --bg-app: #f4ecd8;
+  --bg-surface: #fdf6e3;
+  --text-main: #433422;
+  --text-muted: #7c6f64;
+  --border-color: #e2d5b7;
+  --primary: #b58900;
+}
+
+/* 4. Theme Xanh Rừng (Forest) */
+:root[data-theme="forest"] {
+  --bg-app: #0d1f18;
+  --bg-surface: #163026;
+  --text-main: #ecfdf5;
+  --text-muted: #a7f3d0;
+  --border-color: #23493a;
+  --primary: #34d399;
+}
+
+/* Đồng bộ nền & chữ cho toàn trang */
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Họa tiết nền (Background Patterns giống Google Keep) */
+body[data-pattern="dots"] {
+  background-image: radial-gradient(
+    var(--border-color) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 20px 20px;
+}
+
+body[data-pattern="grid"] {
+  background-image:
+    linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+body[data-pattern="diagonal"] {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 12px,
+    var(--border-color) 12px,
+    var(--border-color) 13px
+  );
+}
+
+/* Hộp chọn Theme & Họa tiết */
+.theme-studio-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.theme-studio-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 240px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  z-index: 200;
+}
+
+.theme-studio-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.theme-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.theme-swatch-btn {
+  width: 32px;
+  height: 32px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Tạo độ tương phản rõ cho nút màu Rừng xanh (#0d1f18) khi đang ở nền tối */
+.theme-swatch-btn[data-theme-choice="forest"] {
+  background: linear-gradient(135deg, #163026 50%, #34d399 50%) !important;
+}
+
+.theme-swatch-btn:hover {
+  transform: scale(1.1);
+}
+
+.theme-swatch-btn.active {
+  border-color: var(--bg-surface);
+  box-shadow: 0 0 0 2.5px var(--primary);
+  transform: scale(1.08);
+}
+
+.theme-swatch-btn:hover {
+  transform: scale(1.1);
+}
+
+.theme-swatch-btn.active {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.pattern-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.pattern-btn {
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-app);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.pattern-btn.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Hiển thị đúng màu cho 6 chấm màu trong Quick Note & Editor */
+.quick-color-dot[data-color="default"] {
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+}
+.quick-color-dot[data-color="blue"] {
+  background-color: #dbeafe;
+  border: 1.5px solid #93c5fd;
+}
+.quick-color-dot[data-color="green"] {
+  background-color: #dcfce7;
+  border: 1.5px solid #86efac;
+}
+.quick-color-dot[data-color="yellow"] {
+  background-color: #fef9c3;
+  border: 1.5px solid #fde047;
+}
+.quick-color-dot[data-color="purple"] {
+  background-color: #f3e8ff;
+  border: 1.5px solid #d8b4fe;
+}
+.quick-color-dot[data-color="pink"] {
+  background-color: #fce7f3;
+  border: 1.5px solid #f9a8d4;
+}
+
+.quick-color-dot.active {
+  outline: 2px solid var(--primary, #6366f1);
+  outline-offset: 2px;
+  transform: scale(1.12);
+}
+
+/* Đổi màu nền trực tiếp cho hộp tạo ghi chú nhanh khi chọn màu */
+.quick-note-wrapper[data-color="blue"] {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+.quick-note-wrapper[data-color="green"] {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.quick-note-wrapper[data-color="yellow"] {
+  background-color: #fefce8;
+  border-color: #fef08a;
+}
+.quick-note-wrapper[data-color="purple"] {
+  background-color: #faf5ff;
+  border-color: #e9d5ff;
+}
+.quick-note-wrapper[data-color="pink"] {
+  background-color: #fdf2f8;
+  border-color: #fbcfe8;
+}
+
+/* Ép chế độ xem Danh sách (List View) hoạt động chuẩn với mọi cấu trúc CSS */
+#notesContainer.list-view,
+#notesContainer.list-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+#notesContainer.list-view .note-card,
+#notesContainer.list-layout .note-card {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Đồng bộ màu thẻ ghi chú theo Theme của ứng dụng */
+.note-card {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+.note-card .note-title,
+.note-card .note-preview,
+.note-card .checklist-item-row span,
+.note-card .note-date {
+  color: var(--text-main) !important;
+}
+
+.note-card .checklist-item-row.checked span {
+  opacity: 0.5;
+}
+
+/* Màu thẻ khi có màu riêng biệt (color options) trong giao diện tối */
+:root[data-theme="dark"] .note-card[data-color="default"],
+:root[data-theme="midnight"] .note-card[data-color="default"],
+:root[data-theme="forest"] .note-card[data-color="default"] {
+  background-color: var(--bg-surface) !important;
+}

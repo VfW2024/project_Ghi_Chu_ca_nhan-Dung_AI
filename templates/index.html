@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartNote — Quản Lý Ghi Chú Cá Nhân Chuyên Nghiệp</title>
+    <!-- Favicon vector đồng bộ với Logo SmartNote -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='17' y='15' width='30' height='34' rx='4' fill='%23ffffff'/%3E%3Crect x='21' y='19' width='3.5' height='26' rx='1.5' fill='%235b46e8'/%3E%3Crect x='29' y='26' width='12' height='3.5' rx='1.75' fill='%235b46e8'/%3E%3Crect x='29' y='34' width='12' height='3.5' rx='1.75' fill='%235b46e8'/%3E%3C/svg%3E">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons (Bộ icon sắc nét, hiện đại) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Link file CSS từ thư mục static -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <button id="menuToggleBtn" class="icon-btn mobile-only" title="Mở menu">
+                <i class="ph ph-list"></i>
+            </button>
+            <div class="logo" id="logoBtn">
+                <div class="logo-icon"><i class="ph-fill ph-notebook"></i></div>
+                <span class="logo-text">SmartNote</span>
+            </div>
+        </div>
+
+        <div class="navbar-center">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Tìm kiếm tiêu đề, nội dung... (Ctrl + K)"
+                    autocomplete="off">
+                <button id="clearSearchBtn" class="clear-search-btn hidden" title="Xóa tìm kiếm">
+                    <i class="ph ph-x-circle"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <button id="viewToggleBtn" class="icon-btn" title="Chuyển đổi dạng Lưới / Danh sách">
+                <i class="ph ph-squares-four" id="viewIcon"></i>
+            </button>
+            <button id="themeToggleBtn" class="icon-btn" title="Chuyển chế độ Sáng / Tối">
+                <i class="ph ph-moon" id="themeIcon"></i>
+            </button>
+            <button id="settingsBtn" class="icon-btn" title="Cài đặt & Phím tắt">
+                <i class="ph ph-gear"></i>
+            </button>
+            <button id="newNoteBtn" class="btn btn-primary">
+                <i class="ph-bold ph-plus"></i>
+                <span>Tạo ghi chú</span>
+            </button>
+            <!-- Chèn vào trong .navbar-right -->
+            <div id="userAuthArea" style="display: flex; align-items: center; gap: 8px;">
+                <button id="openLoginBtn" class="btn btn-secondary">
+                    <i class="ph ph-sign-in"></i> <span>Đăng nhập</span>
+                </button>
+                <button id="openRegisterBtn" class="btn btn-primary">
+                    <i class="ph ph-user-plus"></i> <span>Đăng ký</span>
+                </button>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- ================= APP BODY ================= -->
+    <div class="app-container">
+        <!-- Overlay cho Mobile Sidebar -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-filter="all">
+                    <i class="ph ph-note"></i>
+                    <span>Tất cả ghi chú</span>
+                    <span class="badge" id="countAll">0</span>
+                </button>
+                <button class="nav-item" data-filter="favorites">
+                    <i class="ph ph-star"></i>
+                    <span>Ghi chú yêu thích</span>
+                    <span class="badge" id="countFavorites">0</span>
+                </button>
+
+                <div class="sidebar-section-header">
+                    <span>DANH MỤC</span>
+                    <button id="addCategoryBtn" class="icon-btn-sm" title="Thêm danh mục mới">
+                        <i class="ph-bold ph-plus"></i>
+                    </button>
+                </div>
+
+                <div id="categoryList" class="category-list">
+                    <!-- Danh mục được render bằng JS -->
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <button class="nav-item trash-nav" data-filter="trash">
+                    <i class="ph ph-trash"></i>
+                    <span>Thùng rác</span>
+                    <span class="badge" id="countTrash">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="storage-info">
+                    <i class="ph ph-cloud-check"></i>
+                    <span>Lưu tự động trên trình duyệt</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="main-content">
+            <div class="content-header">
+                <div class="header-title-group">
+                    <h1 id="currentViewTitle">Tất cả ghi chú</h1>
+                    <span class="note-count-pill" id="filteredCountText">0 ghi chú</span>
+                </div>
+
+                <div class="header-actions">
+                    <!-- Nút dọn sạch thùng rác (chỉ hiện ở mục Trash) -->
+                    <button id="emptyTrashBtn" class="btn btn-danger-outline hidden">
+                        <i class="ph ph-trash"></i> Dọn sạch thùng rác
+                    </button>
+
+                    <!-- Sắp xếp -->
+                    <div class="sort-wrapper">
+                        <i class="ph ph-sort-ascending"></i>
+                        <select id="sortSelect" aria-label="Sắp xếp ghi chú">
+                            <option value="updatedDesc">Mới cập nhật</option>
+                            <option value="createdDesc">Mới tạo nhất</option>
+                            <option value="createdAsc">Cũ nhất</option>
+                            <option value="titleAsc">Tiêu đề (A - Z)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách ghi chú -->
+            <div id="notesContainer" class="notes-grid">
+                <!-- Các Note Card sẽ được render tại đây -->
+            </div>
+
+            <!-- Giao diện trống (Empty State) -->
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-illustration" id="emptyIcon">
+                    <i class="ph ph-note-blank"></i>
+                </div>
+                <h3 id="emptyTitle">Chưa có ghi chú nào</h3>
+                <p id="emptyDesc">Bắt đầu lưu giữ ý tưởng, công việc và kế hoạch của bạn ngay hôm nay.</p>
+                <button id="emptyActionBtn" class="btn btn-primary">
+                    <i class="ph-bold ph-plus"></i> Tạo ghi chú đầu tiên
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODAL: NOTE EDITOR ================= -->
+    <div id="editorModal" class="modal-backdrop hidden">
+        <div class="modal-dialog editor-dialog" id="editorDialog">
+            <div class="editor-header">
+                <div class="editor-meta-controls">
+                    <select id="noteCategorySelect" class="category-select" title="Chọn danh mục">
+                        <!-- Options render từ JS -->
+                    </select>
+                    <span id="saveStatus" class="save-status">
+                        <i class="ph ph-check-circle"></i> Sẵn sàng
+                    </span>
+                </div>
+                <div class="editor-top-actions">
+                    <button id="editorFavoriteBtn" class="icon-btn" title="Đánh dấu yêu thích">
+                        <i class="ph ph-star"></i>
+                    </button>
+                    <button id="closeEditorBtn" class="icon-btn" title="Đóng (Esc)">
+                        <i class="ph ph-x"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="editor-body">
+                <!-- Chèn vào trong .editor-body, ngay trên #noteContentInput -->
+                <div class="ai-toolbar">
+                    <span class="ai-label"><i class="ph-fill ph-sparkle"></i> Trợ lý AI:</span>
+                    <button type="button" class="ai-chip" data-ai="summarize">Tóm tắt ý chính</button>
+                    <button type="button" class="ai-chip" data-ai="expand">Viết tiếp nội dung</button>
+                    <button type="button" class="ai-chip" data-ai="fix">Sửa lỗi chính tả</button>
+                    <button type="button" class="ai-chip" data-ai="auto-tag">Gợi ý danh mục</button>
+                </div>
+                <div id="aiResultBox" class="ai-result-box hidden">
+                    <div id="aiOutputText"></div>
+                    <div class="ai-result-actions">
+                        <button type="button" id="aiApplyBtn" class="btn btn-primary btn-sm">Áp dụng vào ghi
+                            chú</button>
+                        <button type="button" id="aiDiscardBtn" class="btn btn-secondary btn-sm">Hủy</button>
+                    </div>
+                </div>
+                <input type="text" id="noteTitleInput" class="editor-title" placeholder="Tiêu đề ghi chú...">
+                <textarea id="noteContentInput" class="editor-content"
+                    placeholder="Viết nội dung ghi chú của bạn tại đây..."></textarea>
+            </div>
+
+            <div class="editor-footer">
+                <div class="color-picker" id="editorColorPicker" title="Chọn màu nền ghi chú">
+                    <button type="button" class="color-dot active" data-color="default"
+                        style="background: var(--card-bg); border: 1px solid var(--border-color);"></button>
+                    <button type="button" class="color-dot" data-color="blue" style="background: #e0f2fe;"></button>
+                    <button type="button" class="color-dot" data-color="green" style="background: #dcfce7;"></button>
+                    <button type="button" class="color-dot" data-color="yellow" style="background: #fef9c3;"></button>
+                    <button type="button" class="color-dot" data-color="purple" style="background: #f3e8ff;"></button>
+                    <button type="button" class="color-dot" data-color="pink" style="background: #ffe4e6;"></button>
+                </div>
+                <div class="editor-footer-buttons">
+                    <span class="editor-date-info" id="editorDateInfo"></span>
+                    <button id="saveNoteBtn" class="btn btn-primary">
+                        <i class="ph-bold ph-floppy-disk"></i> Lưu ghi chú
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: QUẢN LÝ DANH MỤC ================= -->
+    <div id="categoryModal" class="modal-backdrop hidden">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Thêm danh mục mới</h3>
+                <button class="icon-btn close-modal-btn" data-target="categoryModal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <label for="categoryNameInput" class="form-label">Tên danh mục</label>
+                <input type="text" id="categoryNameInput" class="form-input"
+                    placeholder="Ví dụ: Dự án, Tài chính, Sách..." maxlength="25">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal-btn" data-target="categoryModal">Hủy</button>
+                <button id="saveCategoryBtn" class="btn btn-primary">Lưu danh mục</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: XÁC NHẬN (CONFIRMATION DIALOG) ================= -->
+    <div id="confirmModal" class="modal-backdrop hidden">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h3 class="text-danger"><i class="ph-fill ph-warning-circle"></i> <span id="confirmTitle">Xác nhận thao
+                        tác</span></h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Bạn có chắc chắn muốn thực hiện hành động này không?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmCancelBtn" class="btn btn-secondary">Hủy bỏ</button>
+                <button id="confirmOkBtn" class="btn btn-danger">Xác nhận xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CÀI ĐẶT & PHÍM TẮT ================= -->
+    <div id="settingsModal" class="modal-backdrop hidden">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h3>Cài đặt & Phím tắt</h3>
+                <button class="icon-btn close-modal-btn" data-target="settingsModal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body settings-body">
+                <div class="shortcut-list">
+                    <h4>Phím tắt nhanh</h4>
+                    <div class="shortcut-item"><span>Tạo ghi chú mới</span><kbd>Ctrl + Alt + N</kbd></div>
+                    <div class="shortcut-item"><span>Tìm kiếm nhanh</span><kbd>Ctrl + K</kbd></div>
+                    <div class="shortcut-item"><span>Đóng cửa sổ</span><kbd>Esc</kbd></div>
+                </div>
+                <hr class="divider">
+                <div class="data-actions">
+                    <h4>Dữ liệu ứng dụng</h4>
+                    <p class="text-muted">Khôi phục lại 12 ghi chú mẫu ban đầu nếu bạn muốn trải nghiệm lại từ đầu.</p>
+                    <button id="resetDemoDataBtn" class="btn btn-secondary w-full">
+                        <i class="ph ph-arrows-counter-clockwise"></i> Khôi phục dữ liệu mẫu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="authModal" class="modal-backdrop hidden">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" data-tab="login">Đăng nhập</button>
+                    <button type="button" class="auth-tab" data-tab="register">Đăng ký</button>
+                </div>
+                <button class="icon-btn close-modal-btn" data-target="authModal"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="authForm" class="modal-body">
+                <div id="nameFieldGroup" class="hidden" style="margin-bottom: 12px;">
+                    <label class="form-label">Họ và tên</label>
+                    <input type="text" id="authNameInput" class="form-input" placeholder="Nhập tên của bạn">
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="authEmailInput" class="form-input" placeholder="name@example.com" required>
+                </div>
+                <div>
+                    <label class="form-label">Mật khẩu</label>
+                    <input type="password" id="authPasswordInput" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div class="modal-footer" style="padding: 16px 0 0; border: none;">
+                    <button type="submit" id="authSubmitBtn" class="btn btn-primary w-full">Đăng nhập</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Link file JavaScript từ thư mục static -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
